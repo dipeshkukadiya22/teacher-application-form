@@ -1,0 +1,406 @@
+/* ------------------------------------------------------------------
+   Durham International School — teacher application
+   Tailwind source. Run `npm run build` after editing this file or the
+   markup. The compiled stylesheet is assets/css/styles.css.
+------------------------------------------------------------------- */
+
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('../fonts/dm-sans-latin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url('../fonts/fraunces-latin.woff2') format('woff2');
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-canvas font-sans text-slate-900 antialiased;
+    background-image: radial-gradient(70rem 34rem at 50% -18rem, #e8edfd 0%, rgba(232, 237, 253, 0) 62%);
+    background-repeat: no-repeat;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  ::selection {
+    @apply bg-brand-200 text-brand-950;
+  }
+}
+
+@layer components {
+  /* ---------- Hero -------------------------------------------------- */
+  .hero-surface {
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(58rem 30rem at 88% -22%, #3f55d8 0%, rgba(63, 85, 216, 0) 62%),
+      radial-gradient(46rem 28rem at -12% 118%, #24318c 0%, rgba(36, 49, 140, 0) 66%),
+      linear-gradient(155deg, #141a4a 0%, #1b2360 55%, #232c78 100%);
+  }
+
+  .hero-surface::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+    background-size: 46px 46px;
+    mask-image: radial-gradient(ellipse 80% 90% at 72% 0%, #000 10%, transparent 74%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 90% at 72% 0%, #000 10%, transparent 74%);
+  }
+
+  /* ---------- Typographic helpers ---------------------------------- */
+  .eyebrow {
+    @apply text-[11px] font-bold uppercase tracking-[0.2em];
+  }
+
+  .section-title {
+    @apply flex items-center gap-2.5 text-[12.5px] font-bold uppercase tracking-[0.14em] text-slate-500;
+  }
+
+  .section-title::before {
+    content: '';
+    flex: none;
+    width: 1.5rem;
+    height: 1px;
+    background: #c8a24a;
+  }
+
+  /* ---------- Form primitives --------------------------------------- */
+  .field {
+    @apply min-w-0;
+  }
+
+  .field > label:not(.declaration),
+  .field > legend {
+    @apply mb-2 block text-[13.5px] font-semibold text-slate-700;
+  }
+
+  .required::after {
+    content: '\00a0*';
+    color: #dc2626;
+    font-weight: 700;
+  }
+
+  .field-help {
+    @apply mt-1.5 text-xs leading-5 text-slate-500;
+  }
+
+  .input {
+    @apply block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-[15px] text-slate-900 shadow-sm outline-none transition duration-150 placeholder:text-slate-400;
+    min-height: 2.875rem;
+  }
+
+  .input:hover:not(:disabled) {
+    @apply border-slate-400;
+  }
+
+  .input:focus {
+    @apply border-brand-600 ring-4 ring-brand-500/10;
+  }
+
+  .input:disabled {
+    @apply cursor-not-allowed border-slate-200 bg-slate-100 text-slate-400 shadow-none;
+  }
+
+  select.input {
+    @apply cursor-pointer appearance-none pr-10;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%2364748b' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.7' d='m6 8 4 4 4-4'/%3E%3C/svg%3E");
+    background-position: right 0.8rem center;
+    background-repeat: no-repeat;
+    background-size: 1.15rem;
+  }
+
+  textarea.input {
+    min-height: 6.5rem;
+    resize: vertical;
+    line-height: 1.6;
+  }
+
+  .field.invalid .input,
+  .input.invalid {
+    @apply border-red-400 ring-4 ring-red-500/10;
+  }
+
+  .field.invalid .choice {
+    @apply border-red-400;
+  }
+
+  .field.invalid .declaration {
+    @apply border-red-400;
+  }
+
+  .field-error {
+    @apply mt-2 hidden items-start gap-1.5 text-xs font-medium leading-5 text-red-700;
+  }
+
+  .field.invalid .field-error {
+    @apply flex;
+  }
+
+  .field-error::before {
+    content: '!';
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: 1rem;
+    height: 1rem;
+    margin-top: 0.125rem;
+    border-radius: 999px;
+    background: #dc2626;
+    color: #fff;
+    font-size: 0.65rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  /* ---------- Choice controls -------------------------------------- */
+  .choice {
+    @apply inline-flex cursor-pointer select-none items-center gap-2.5 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 transition duration-150 hover:border-slate-400 hover:bg-slate-50;
+    min-height: 2.875rem;
+  }
+
+  .choice:has(input:checked) {
+    @apply border-brand-600 bg-brand-50 text-brand-900;
+    box-shadow: inset 0 0 0 1px #3a4bdc;
+  }
+
+  .choice:has(input:focus-visible) {
+    @apply ring-4 ring-brand-500/20;
+  }
+
+  .choice:focus-within {
+    @apply ring-4 ring-brand-500/20;
+  }
+
+  .choice input {
+    @apply size-4 shrink-0 accent-brand-700;
+  }
+
+  .choice-block {
+    @apply w-full items-start py-3;
+  }
+
+  .choice-block input {
+    @apply mt-0.5;
+  }
+
+  .declaration {
+    @apply flex cursor-pointer items-start gap-3 rounded-xl border border-slate-200 bg-white p-4 text-[13.5px] leading-relaxed text-slate-600 transition duration-150 hover:border-slate-300 hover:bg-slate-50;
+  }
+
+  .declaration:has(input:checked) {
+    @apply border-brand-300 bg-brand-50/60 text-slate-700;
+  }
+
+  .declaration:has(input:focus-visible) {
+    @apply ring-4 ring-brand-500/20;
+  }
+
+  .declaration:focus-within {
+    @apply ring-4 ring-brand-500/20;
+  }
+
+  .declaration input {
+    @apply mt-0.5 size-4 shrink-0 accent-brand-700;
+  }
+
+  /* ---------- Buttons ---------------------------------------------- */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition duration-150 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-500/30 disabled:pointer-events-none disabled:opacity-60;
+  }
+
+  .btn svg {
+    @apply size-4 shrink-0;
+  }
+
+  .btn-primary {
+    @apply bg-brand-900 text-white shadow-sm hover:bg-brand-800 active:bg-brand-950;
+  }
+
+  .btn-secondary {
+    @apply border border-slate-300 bg-white text-slate-700 shadow-sm hover:border-slate-400 hover:bg-slate-50;
+  }
+
+  .btn-ghost {
+    @apply text-slate-600 hover:bg-slate-100 hover:text-slate-900;
+  }
+
+  .btn-add {
+    @apply border border-brand-200 bg-brand-50/70 px-3 py-2 text-xs text-brand-800 hover:border-brand-300 hover:bg-brand-100;
+  }
+
+  .btn-remove {
+    @apply inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs font-semibold text-red-700 transition hover:bg-red-50 hover:text-red-800 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-red-500/20;
+  }
+
+  /* ---------- Steps and progress ----------------------------------- */
+  .progress-fill {
+    background-image: linear-gradient(90deg, #4f63ea 0%, #232c78 100%);
+    transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .step-item {
+    @apply flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left text-[13px] font-medium leading-snug text-slate-500 transition duration-150;
+  }
+
+  .step-item:hover:not(:disabled) {
+    @apply bg-slate-50 text-slate-800;
+  }
+
+  .step-item:disabled {
+    @apply cursor-default opacity-60;
+  }
+
+  .step-dot {
+    @apply grid size-7 shrink-0 place-items-center rounded-full border border-slate-300 bg-white text-[11px] font-bold text-slate-500 transition duration-150;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .step-item[aria-current='step'] {
+    @apply bg-brand-50 font-semibold text-brand-900;
+  }
+
+  .step-item[aria-current='step'] .step-dot {
+    @apply border-brand-800 bg-brand-900 text-white;
+  }
+
+  .step-item.done {
+    @apply text-slate-700;
+  }
+
+  .step-item.done .step-dot {
+    @apply border-brand-200 bg-brand-100 text-brand-800;
+  }
+
+  .step-badge {
+    @apply grid size-11 shrink-0 place-items-center rounded-xl bg-brand-50 text-sm font-bold text-brand-800 ring-1 ring-brand-100;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---------- Repeatable cards ------------------------------------- */
+  .repeat-card {
+    @apply rounded-2xl border border-slate-200 bg-slate-50/70 p-4 sm:p-5;
+  }
+
+  /* ---------- Motion ----------------------------------------------- */
+  @keyframes step-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .step-panel:not([hidden]) {
+    animation: step-in 0.3s ease-out both;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Print view — A4, quiet typography, no application chrome.
+------------------------------------------------------------------- */
+@media print {
+  @page {
+    size: A4;
+    margin: 15mm;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    color: #000;
+    font-size: 10.5pt;
+  }
+
+  #app-shell {
+    display: none !important;
+  }
+
+  #print-sheet {
+    display: block !important;
+    padding: 0 !important;
+    max-width: none !important;
+  }
+
+  .print-section {
+    break-inside: avoid-page;
+    margin: 0 0 1.35rem;
+  }
+
+  .print-row {
+    display: grid;
+    grid-template-columns: 40% 60%;
+    gap: 0.5rem;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 0.28rem 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: 9.5pt;
+    line-height: 1.45;
+    break-inside: avoid;
+  }
+
+  .print-row strong {
+    font-weight: 600;
+  }
+
+  .print-row--statement {
+    display: block;
+  }
+
+  .print-row--statement span::before {
+    content: ' — ';
+  }
+
+  .print-section h2 {
+    border-color: #94a3b8 !important;
+    break-after: avoid;
+  }
+
+  .print-section h3 {
+    font-size: 10pt;
+    break-after: avoid;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .step-panel:not([hidden]) {
+    animation: none;
+  }
+
+  .progress-fill {
+    transition: none;
+  }
+}
