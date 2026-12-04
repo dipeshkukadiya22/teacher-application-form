@@ -51,6 +51,24 @@
 
 @layer components {
   /* ---------- Hero -------------------------------------------------- */
+  .fade-clamp {
+    max-height: 3.25rem;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(#000 25%, transparent);
+    mask-image: linear-gradient(#000 25%, transparent);
+    transition: max-height .35s ease;
+  }
+
+  .fade-clamp.is-open {
+    max-height: 30rem;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fade-clamp { transition: none; }
+  }
+
   .hero-surface {
     position: relative;
     overflow: hidden;

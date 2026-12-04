@@ -803,6 +803,13 @@
   }
 
   function bindEvents() {
+    const toggle = document.getElementById('safeguarding-toggle');
+    toggle.addEventListener('click', () => {
+      const open = document.getElementById('safeguarding-text').classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.textContent = open ? 'View less' : 'View more';
+    });
+
     dom.form.addEventListener('change', refreshConditions);
 
     dom.form.addEventListener('input', (event) => {
